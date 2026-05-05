@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id        String   @id @default(cuid())
+  title     String
+  aspect    String   @default("16:9")
+  status    String   @default("可编辑")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  shots     Shot[]
+}
+
+model Shot {
+  id        String   @id @default(cuid())
+  projectId String
+  no        String
+  scene     String
+  image     String?
+  content   String
+  lens      String
+  move      String
+  actor     String?
+  sound     String?
+  note      String?
+  duration  Int      @default(24)
+  status    String   @default("草稿")
+  sort       Int      @default(0)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}

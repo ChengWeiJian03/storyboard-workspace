@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.codex-run/
+
+*.tsbuildinfo
+*.log
+
+.env
+.env.*
+!.env.example

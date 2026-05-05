@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #14161f;
+  background: #f6f7f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  letter-spacing: 0;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+}
+
+.tool-button {
+  @apply inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 text-sm font-medium text-ink transition hover:border-ink hover:bg-zinc-50;
+}
+
+.primary-button {
+  @apply inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-ink px-3 text-sm font-semibold text-white transition hover:bg-zinc-800;
+}
+
+.surface {
+  @apply rounded-lg border border-line bg-white shadow-sm;
+}
+
+.muted {
+  @apply text-sm text-zinc-500;
+}
+
+.table-input {
+  @apply min-h-9 w-full rounded-md border border-transparent bg-transparent px-2 text-sm outline-none transition placeholder:text-zinc-400 hover:border-line hover:bg-white focus:border-ink focus:bg-white;
+}
+
+.drag-ghost {
+  opacity: 0.45;
+}
